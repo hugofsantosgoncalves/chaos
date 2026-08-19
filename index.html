@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+  <meta name="theme-color" content="#070910" />
+  <meta name="description" content="Chaos Legends — estratégia tática de fantasia para iPhone, com 2–8 feiticeiros, campanha, IA e dezenas de feitiços." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chaos Legends" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Chaos Legends</title>
+</head>
+<body>
+  <div id="app">
+    <section id="menuScreen" class="screen menu-screen active">
+      <div class="hero-bg"></div>
+      <div class="menu-overlay"></div>
+      <div class="menu-content">
+        <div class="brand">
+          <div class="brand-kicker">TACTICAL FANTASY</div>
+          <h1>CHAOS LEGENDS</h1>
+          <p>Magia, invocações e domínio do tabuleiro numa arena isométrica remasterizada.</p>
+        </div>
+        <div class="menu-card">
+          <button class="primary big" data-mode="quick">⚔ BATALHA RÁPIDA</button>
+          <button class="big" data-mode="skirmish">♟ SKIRMISH</button>
+          <button class="big" data-mode="classic">✦ CLÁSSICO</button>
+          <button class="big" data-mode="hotseat">👥 HOTSEAT LOCAL</button>
+          <button class="big" data-mode="campaign">♜ CAMPANHA</button>
+          <button id="resumeBtn" class="big hidden">↻ CONTINUAR BATALHA</button>
+          <div class="menu-row">
+            <button id="howBtn">? COMO JOGAR</button>
+            <button id="profileBtn">🏆 PERFIL</button>
+            <button id="settingsBtn">⚙ OPÇÕES</button>
+            <button id="soundMenuBtn">🔊 SOM</button>
+            <button id="audioStartBtn" class="audio-start">♪ ATIVAR AMBIENTE</button>
+          </div>
+        </div>
+        <div class="version">FINAL v3.4 • DREAD AMBIENCE • CINEMATIC ARENA • FULL SPELL TEXT • PWA</div>
+      </div>
+    </section>
+
+    <section id="setupScreen" class="screen setup-screen">
+      <header class="topbar">
+        <button id="setupBack">← MENU</button>
+        <div>
+          <b id="setupTitle">CONFIGURAR BATALHA</b>
+          <small id="setupSubtitle">Escolhe as regras antes de começar</small>
+        </div>
+      </header>
+      <main class="setup-wrap">
+        <div class="setup-grid">
+          <section class="panel">
+            <h2>REGRAS</h2>
+            <label>Mapa
+              <select id="mapSelect">
+                <option value="ruins">Ruínas do Eclipse</option>
+                <option value="ash">Campos de Cinza</option>
+                <option value="forest">Bosque Lunar</option>
+                <option value="frost">Vale Congelado</option>
+              </select>
+            </label>
+            <label>Tamanho
+              <select id="boardSelect">
+                <option value="14x10">14 × 10</option>
+                <option value="16x12">16 × 12</option>
+                <option value="16x14">16 × 14</option>
+                <option value="18x12">18 × 12</option>
+                <option value="18x14">18 × 14</option>
+                <option value="20x14">20 × 14</option>
+                <option value="20x16" selected>20 × 16</option>
+                <option value="22x14">22 × 14</option>
+                <option value="22x16">22 × 16</option>
+                <option value="24x16">24 × 16</option>
+                <option value="24x18">24 × 18</option>
+              </select>
+            </label>
+            <label>Feiticeiros
+              <select id="wizardCount"></select>
+            </label>
+            <label>Feitiços iniciais
+              <select id="spellLoadout">
+                <option value="10">10</option>
+                <option value="12">12</option>
+                <option value="14" selected>14</option>
+                <option value="16">16</option>
+                <option value="18">18</option>
+              </select>
+            </label>
+            <label class="toggle-row"><input type="checkbox" id="randomObstacles" checked /> Obstáculos mágicos</label>
+          </section>
+
+          <section class="panel players-panel">
+            <h2>FEITICEIROS</h2>
+            <div id="playersConfig"></div>
+          </section>
+        </div>
+        <button id="startBattleBtn" class="primary start-battle">INICIAR BATALHA</button>
+      </main>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <header class="game-topbar">
+        <div class="game-brand">CHAOS <b>LEGENDS</b><small>DREAD AMBIENCE v3.4</small></div>
+        <button id="menuGameBtn">☰</button>
+        <div class="turn-title">
+          <b id="turnWizardName">—</b>
+          <small id="turnInfo">Turno 1</small>
+        </div>
+        <div class="alignment-mini"><span>LAW</span><div class="align-track"><i id="alignMarker"></i></div><span>CHAOS</span></div>
+        <div class="game-actions">
+          <button id="soundBtn">🔊</button>
+          <button id="focusBtn" title="Modo tabuleiro máximo">⛶</button>
+          <button id="cameraResetBtn" title="Centrar tabuleiro">◎</button>
+          <button id="zoomOut">−</button>
+          <button id="zoomIn">＋</button>
+        </div>
+      </header>
+
+      <div id="gameWorkspace" class="game-workspace">
+        <div class="battle-shell">
+          <aside id="leftHud" class="wizard-hud"></aside>
+          <div class="board-wrap" id="boardWrap">
+            <canvas id="gameCanvas"></canvas>
+            <div id="targetBar" class="target-bar hidden"></div>
+            <div id="toast" class="toast"></div>
+            <div id="battleBanner" class="battle-banner hidden"></div>
+            <div class="arena-vignette" aria-hidden="true"></div>
+            <div id="terrainBadge" class="terrain-badge"></div>
+            <div id="unitRibbon" class="unit-ribbon"></div>
+            <div id="selectedUnitCard" class="selected-unit-card hidden"></div>
+          </div>
+          <aside id="rightHud" class="wizard-hud enemy-hud"></aside>
+        </div>
+
+        <section id="spellDrawer" class="spell-drawer" aria-label="Livro de feitiços">
+          <div class="drawer-grip"></div>
+          <div class="spell-head">
+            <div>
+              <b>LIVRO DE FEITIÇOS</b>
+              <small id="spellHint">Seleciona um feitiço e depois o alvo</small>
+              <input id="spellSearch" class="spell-search" type="search" placeholder="Pesquisar feitiço…" autocomplete="off" />
+            </div>
+            <div class="spell-head-actions"><button id="cancelSpellBtn">CANCELAR</button><button id="closeSpells">×</button></div>
+          </div>
+          <div id="spellDetail" class="spell-detail"><div class="spell-detail-empty">Toca num feitiço para veres a ficha completa antes de o usar.</div></div>
+          <div id="spellTabs" class="spell-tabs"></div>
+          <div id="spellGrid" class="spell-grid"></div>
+        </section>
+      </div>
+
+      <div class="command-bar">
+        <div class="unit-actions">
+          <button id="moveBtn" class="cmd active">↔ MOVER</button>
+          <button id="attackBtn" class="cmd">⚔ ATACAR</button>
+          <button id="inspectBtn" class="cmd">ⓘ INFO</button>
+          <button id="waitBtn" class="cmd">⌛ ESPERAR</button>
+          <button id="powerBtn" class="cmd power-cmd">✧ PODER</button>
+        </div>
+        <button id="spellbookBtn" class="primary spellbook-open">✦ FEITIÇOS</button>
+        <button id="meditateBtn" class="meditate-turn">🎲 NÃO LANÇAR • +1</button>
+        <button id="endTurnBtn" class="end-turn">TERMINAR TURNO</button>
+      </div>
+
+      <section id="inspectPanel" class="inspect-panel hidden"></section>
+    </section>
+
+    <section id="campaignScreen" class="screen setup-screen">
+      <header class="topbar"><button id="campaignBack">← MENU</button><div><b>CAMPANHA</b><small>Ascensão do Arquimago • 10 capítulos</small></div></header>
+      <main class="campaign-wrap">
+        <div class="campaign-card">
+          <h2 id="campaignName">NOVO FEITICEIRO</h2>
+          <div id="campaignStats"></div>
+          <div class="campaign-progress"><span id="campaignProgress"></span></div>
+          <button id="campaignStart" class="primary big">COMEÇAR / CONTINUAR</button>
+          <button id="campaignReset">REINICIAR CAMPANHA</button>
+        </div>
+      </main>
+    </section>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <button id="modalClose" class="modal-close">×</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

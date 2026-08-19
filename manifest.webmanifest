@@ -1,0 +1,32 @@
+{
+  "name": "Chaos Legends v3.1 — Visual Remaster",
+  "short_name": "Chaos Legends",
+  "description": "Chaos Legends v3.2 — arena cinematográfica, grimórios aleatórios, combate tático e PWA otimizada para landscape.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070910",
+  "theme_color": "#070910",
+  "orientation": "landscape-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Batalha Rápida",
+      "short_name": "Batalha",
+      "url": "./?mode=quick"
+    }
+  ]
+}

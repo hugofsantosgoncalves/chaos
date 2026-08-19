@@ -1,0 +1,21 @@
+CHAOS LEGENDS v3.0 — VISUAL REMASTER
+
+NOVA CAMADA VISUAL
+- Tabuleiro redesenhado em perspetiva isométrica.
+- Casas em losango com profundidade/extrusão.
+- Obstáculos desenhados como elementos de cenário: rochas, árvores, paredes, fogo, lava, gelo/cristais e runas.
+- Unidades maiores, com bases, sombras, barras de vida e arte integrada.
+- Painter ordering por profundidade para dar sensação de cenário.
+- Fundos e iluminação adaptados a Ruínas, Cinza, Floresta e Gelo.
+- Partículas e atmosfera mantidas e adaptadas à nova perspetiva.
+
+HUD PREMIUM
+- Identidade CHAOS LEGENDS no topo.
+- Badge do terreno/fluxo.
+- Faixa visual das invocações vivas.
+- Cartão da unidade selecionada.
+- Painéis, grimório e comandos com acabamento dourado/dark fantasy.
+- Landscape no iPhone continua prioritário.
+
+MECÂNICAS
+- Mantém o motor da v2.9: feitiços aleatórios/especializados, uso único, não lançar +1 com revelação, Law/Chaos volátil, Illusion/Disbelieve, cadáveres, Raise Dead, stats individuais das invocações e áudio por mapa.

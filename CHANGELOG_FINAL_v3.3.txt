@@ -1,0 +1,11 @@
+CHAOS LEGENDS — FINAL v3.3
+
+ARENA
+- Campo de batalha largo e trapezoidal em perspetiva; removido o aspeto de losango.
+- Perspetiva de profundidade reforçada.
+- Grelha menos intrusiva e arena integrada no cenário.
+
+ÁUDIO
+- 4 novos ambientes stereo AAC 44.1 kHz / 48 s, distintos por mapa.
+- Removidos drones/acordes procedurais repetitivos como camada principal.
+- Banco de efeitos sonoros dedicado para os principais acontecimentos de combate.

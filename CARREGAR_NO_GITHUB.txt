@@ -1,0 +1,50 @@
+CHAOS LEGENDS — FINAL v2.7 — TACTICAL SUMMONS
+
+1. Settings > Pages > Source: GitHub Actions.
+2. Descompacta o ZIP.
+3. No repositório chaos, substitui os ficheiros antigos por TODO o conteúdo desta versão.
+4. IMPORTANTE: inclui as pastas .github, assets e icons. Dentro de assets existe agora assets/summons com a nova arte das criaturas.
+5. Faz Commit changes.
+6. Abre Actions > Deploy Chaos Legends to GitHub Pages.
+7. Quando ficar verde, testa:
+   https://hugofsantosgoncalves.github.io/chaos/?v=27
+
+IPHONE
+- Abre a página no Safari.
+- Toca em “♪ ATIVAR AMBIENTE” uma vez para o Safari autorizar o áudio.
+- Partilhar > Adicionar ao ecrã principal.
+
+CACHE
+- v2.7 usa: chaos-legends-final-v2.7.0
+- O save da v2.6 é descartado porque as regras de invocação/combate mudaram.
+
+
+VERSÃO v2.8
+- Esta edição prioriza iPhone em horizontal (landscape).
+- Depois de instalar a PWA, abre no iPhone e roda o ecrã para horizontal durante a batalha.
+
+
+VERSÃO v2.9
+Depois do deploy, abre uma vez com ?v=29 para evitar cache antiga.
+No iPhone, toca em ♪ ATIVAR AMBIENTE uma vez para desbloquear o áudio do Safari.
+
+
+=== v3.0 VISUAL REMASTER ===
+1. Substitui TODOS os ficheiros do repositório pelos desta pasta.
+2. Mantém também a pasta .github/workflows.
+3. Depois do deploy abre: https://hugofsantosgoncalves.github.io/chaos/?v=30
+4. No iPhone, usa a aplicação em horizontal para a experiência principal.
+
+
+=== v3.1 QUALITY PASS ===
+Substituir todos os ficheiros. Testar em https://hugofsantosgoncalves.github.io/chaos/?v=31
+No iPhone, usar horizontal. O botão ⛶ ativa Tabuleiro Máximo.
+
+
+VERSÃO v3.2: substituir TODOS os ficheiros. Testar depois em https://hugofsantosgoncalves.github.io/chaos/?v=32
+
+
+VERSÃO v3.3: depois do deploy abre https://hugofsantosgoncalves.github.io/chaos/?v=330 para forçar a atualização.
+
+
+VERSÃO v3.4 — depois de carregar todos os ficheiros, testar com ?v=340 para evitar cache antiga.

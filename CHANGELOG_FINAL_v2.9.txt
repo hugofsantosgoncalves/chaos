@@ -1,0 +1,9 @@
+CHAOS LEGENDS FINAL v2.9
+
+- Mapas com identidade visual e sonora distinta.
+- Ambiente procedural diferente para Ruínas, Cinzas, Bosque e Gelo.
+- Law/Chaos altera o perfil sonoro.
+- SFX variados por escola/elemento e família de invocação.
+- Grimórios de classe reequilibrados e mais especializados.
+- “Não lançar +1” mostra o feitiço recebido numa ficha completa, com raridade, mana, probabilidade e stats se for invocação.
+- Último feitiço recebido permanece visível no HUD.

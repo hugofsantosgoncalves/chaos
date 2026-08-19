@@ -1,0 +1,11 @@
+CHAOS LEGENDS v3.4 — DREAD AMBIENCE
+
+- Reconstrução completa dos quatro ambientes.
+- 90 s por mapa, stereo AAC.
+- Ambiente horror/dark fantasy, sem loop musical óbvio.
+- Drones graves com harmónicos audíveis em colunas de portátil/iPhone.
+- Ruídos e acontecimentos irregulares: vento, metal, sussurros texturais, rumble, gelo e madeira.
+- Ponto inicial aleatório na faixa para maior variedade.
+- Removido o acorde ascendente de ativação; substituído por confirmação grave.
+- Volume do ambiente recalibrado.
+- Cache PWA v3.4.0.

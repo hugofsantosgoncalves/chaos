@@ -1,0 +1,13 @@
+CHAOS LEGENDS v3.2 — ARENA REBUILD — APPROVED VISUAL PASS
+
+- Arena reconstruída para aproximar o jogo real do artwork aprovado.
+- Panorama limpo recortado do artwork já aprovado; sem personagens/UI fantasma no fundo.
+- Pavimento de pedra projetado em perspetiva com textura contínua e maior contraste.
+- Grelha tática muito mais discreta; realce forte apenas quando é necessário jogar.
+- Plataforma com espessura, sombras e moldura dourada.
+- Penhascos laterais, braseiros, iluminação e cenário periférico.
+- Terreno com rochas, árvores, paredes, cristais, lava, fissuras, escombros e vegetação redesenhados.
+- Unidades cerca de 35–45% maiores, com aura de facção, sombra e melhor integração no campo.
+- Texto completo de todas as cartas, incluindo Disbelieve; sem line-clamp.
+- Pelo menos 4 invocações por grimório; 5–6 nas classes especializadas.
+- Mantém todas as regras Chaos/Premium já definidas.

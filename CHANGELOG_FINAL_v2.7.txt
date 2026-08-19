@@ -1,0 +1,37 @@
+CHAOS LEGENDS v2.7
+
+COMBATE
+- Cada invocação tem Saúde, Força, Defesa, Resistência, Movimento, Range, Precisão e Iniciativa próprios.
+- Precisão real influencia ataques e sofre penalização por distância, Fog, Invisibilidade e Iniciativa do alvo.
+- Hydra: multiattack.
+- Dragões: breath/splash e efeitos elementais/alinhados.
+- Phoenix: renascimento.
+- Wraith: etéreo.
+- Golem: construct.
+- Criaturas com veneno, teia, medo, knockback, lifesteal, petrificação, regeneração e auras.
+
+MAGIA
+- Grimórios 100% aleatórios por classe; sem feitiços manualmente garantidos.
+- 10–18 feitiços iniciais; 14 por defeito.
+- Máximo inicial de 1 dragão, 1 lendário e 3 raros.
+- Feitiços normais de uso único; Disbelieve permanente.
+- “Não lançar +1” acrescenta feitiço aleatório.
+- Fluxo global + oscilação individual por feitiço em cada turno.
+- Law/Chaos com impacto forte na probabilidade.
+
+CHAOS RULES
+- Real/Illusion.
+- Disbelieve.
+- Cadáveres persistentes.
+- Raise Dead em cadáver amigo ou inimigo.
+- A mesma criatura regressa como Undead com stats derivados.
+
+ARTE
+- Retratos novos das principais invocações.
+- Fichas de criatura com todos os stats.
+- Efeito visual próprio para Undead e Illusion.
+
+ÁUDIO
+- Motor ambiente v3 mais audível.
+- Botão explícito ATIVAR AMBIENTE.
+- Ambiente + efeitos + volume configuráveis.

@@ -1,0 +1,410 @@
+:root{
+  --bg:#080a10;--panel:#10141d;--panel2:#171c27;--line:#2b3444;--gold:#d5a742;--gold2:#f1cf76;
+  --blue:#4aa9ff;--red:#ff514d;--green:#65e58a;--text:#f5f2e8;--muted:#9aa7bb;--purple:#a867ff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body,#app{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+button,select,input{font:inherit}button{color:var(--text);background:#151b25;border:1px solid #303a4a;border-radius:12px;padding:.8rem 1rem;font-weight:800;letter-spacing:.02em;cursor:pointer}button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(180deg,#b98320,#7b5114);border-color:#e5b951;color:#fff7df;box-shadow:inset 0 0 0 1px #6b4510,0 8px 24px #0008}
+button.hidden,.hidden{display:none!important}.screen{display:none;width:100%;height:100%;position:absolute;inset:0}.screen.active{display:block}
+.menu-screen{background:#05070b;overflow:auto}.hero-bg{position:absolute;inset:0;background:url('assets/hero.webp') center 30%/cover no-repeat;filter:saturate(.95) contrast(1.05)}
+.menu-overlay{position:absolute;inset:0;background:linear-gradient(90deg,#05070bf2 0%,#05070bcf 34%,#05070b88 62%,#05070b40 100%),linear-gradient(0deg,#05070bdd,#0000 50%)}
+.menu-content{position:relative;min-height:100%;height:auto;padding:max(38px,calc(env(safe-area-inset-top) + 22px)) clamp(22px,5vw,72px) max(30px,calc(env(safe-area-inset-bottom) + 18px));display:flex;flex-direction:column;justify-content:flex-start;max-width:720px;overflow:visible}
+.brand-kicker{color:var(--gold2);font-weight:900;letter-spacing:.25em;font-size:.74rem}.brand h1{font-family:Georgia,serif;margin:.2rem 0 0;font-size:clamp(2.75rem,7vw,5.6rem);line-height:.96;color:#f5d780;text-shadow:0 4px 30px #000;overflow:visible}.brand p{color:#d8d7d1;font-size:1.05rem;margin:.7rem 0 1.5rem}
+.menu-card{display:grid;gap:.65rem;max-width:430px}.menu-card .big{min-height:56px;text-align:left;padding-left:1.2rem}.menu-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}.version{margin-top:1rem;color:#8e9aab;font-size:.72rem;letter-spacing:.15em}
+.topbar,.game-topbar{height:64px;background:#0b0e15ee;border-bottom:1px solid #242b38;display:flex;align-items:center;gap:1rem;padding:8px max(10px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));z-index:20}.topbar>div{display:flex;flex-direction:column}.topbar small,.game-topbar small{color:var(--muted)}
+.setup-screen{overflow:auto;background:radial-gradient(circle at 50% 0,#252036,#080a10 42%)}.setup-wrap{padding:22px;max-width:1180px;margin:auto}.setup-grid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:18px}.panel{background:#0f131bbb;border:1px solid #283142;border-radius:18px;padding:18px;backdrop-filter:blur(8px)}.panel h2{margin:0 0 14px;color:var(--gold2);font-family:Georgia,serif;letter-spacing:.08em}.panel label{display:grid;gap:6px;color:#cbd3df;font-size:.85rem;margin:0 0 12px}.panel select{width:100%;background:#191f2a;color:white;border:1px solid #323b4d;border-radius:10px;padding:.75rem}.toggle-row{display:flex!important;align-items:center;gap:8px}.players-panel{min-height:420px}.player-config{display:grid;grid-template-columns:1.1fr .8fr .8fr;gap:10px;padding:12px;border:1px solid #293243;border-radius:12px;margin-bottom:10px;background:#141923}.player-config .pname{grid-column:1/-1;display:flex;align-items:center;gap:10px}.color-dot{width:14px;height:14px;border-radius:50%;box-shadow:0 0 12px currentColor}.start-battle{display:block;margin:20px auto 40px;min-width:260px;min-height:56px}
+.game-screen{display:none;background:#05070b}.game-screen.active{display:flex;flex-direction:column}.game-topbar{justify-content:space-between;height:58px}.turn-title{min-width:140px;display:flex;flex-direction:column}.alignment-mini{display:flex;align-items:center;gap:6px;color:#9aa7bb;font-size:.67rem;font-weight:800;flex:1;max-width:440px}.align-track{position:relative;height:8px;border-radius:999px;background:linear-gradient(90deg,#2783d7,#254b94 48%,#6f2f3a 52%,#df4139);flex:1}.align-track i{position:absolute;width:14px;height:14px;border-radius:50%;background:#f2cf74;border:2px solid #6c4f18;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px #f2cf74}.game-actions{display:flex;gap:5px}.game-actions button,.game-topbar>button{padding:.6rem .75rem}
+.battle-shell{flex:1;min-height:0;display:grid;grid-template-columns:190px minmax(0,1fr) 190px;gap:8px;padding:8px}.wizard-hud{background:#0d1118e8;border:1px solid #242d3c;border-radius:14px;padding:12px;overflow:auto}.wizard-card{border-left:4px solid var(--wiz-color,#4aa9ff);padding-left:9px}.wizard-card h3{margin:0;font-family:Georgia,serif}.wizard-card .archetype{color:#9aa7bb;font-size:.72rem}.stat-row{margin:10px 0}.stat-label{display:flex;justify-content:space-between;font-size:.72rem;color:#aab4c2}.stat-bar{height:8px;background:#202734;border-radius:99px;overflow:hidden}.stat-bar i{display:block;height:100%;background:var(--bar,#4aa9ff)}.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.mini-stat{background:#171d28;border:1px solid #283143;border-radius:8px;padding:7px;font-size:.68rem}.status-chip{display:inline-block;border:1px solid #3b4658;padding:3px 6px;border-radius:999px;margin:3px 2px 0 0;color:#d7dfeb;font-size:.62rem}
+.board-wrap{position:relative;min-width:0;min-height:0;background:radial-gradient(circle at 50% 20%,#202737,#080a0e 70%);border:1px solid #293243;border-radius:16px;overflow:hidden;touch-action:none}.board-wrap canvas{display:block;width:100%;height:100%;image-rendering:auto}.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#080b12dd;border:1px solid #3a4558;border-radius:10px;padding:9px 14px;opacity:0;pointer-events:none;transition:.2s;font-size:.8rem;max-width:80%;text-align:center}.toast.show{opacity:1}.battle-banner{position:absolute;inset:0;background:#05070bd9;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;z-index:5}.battle-banner h2{font-size:clamp(2rem,7vw,5rem);font-family:Georgia,serif;color:var(--gold2);margin:0}.battle-banner p{color:#c9d1dd}
+.command-bar{min-height:68px;background:#0b0f17;border-top:1px solid #273042;padding:7px max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}.unit-actions{display:flex;gap:6px;overflow:auto}.cmd{padding:.7rem .85rem;white-space:nowrap}.cmd.active{border-color:#d3a648;color:#f2d782}.spellbook-open{min-width:145px}.end-turn{background:#542a27;border-color:#92453e;color:#ffd6cf}
+.spell-drawer{position:absolute;left:0;right:0;bottom:0;height:min(78vh,780px);background:#0c1018f7;border-top:1px solid #374154;transform:translateY(102%);transition:.25s ease;z-index:40;padding:8px max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom));backdrop-filter:blur(12px);display:flex;flex-direction:column}.spell-drawer.open{transform:translateY(0)}.drawer-grip{width:44px;height:4px;background:#4b5567;border-radius:10px;margin:0 auto 8px}.spell-head{display:flex;justify-content:space-between;align-items:center}.spell-head>div{display:flex;flex-direction:column}.spell-head small{color:#91a0b5}.spell-tabs{display:flex;gap:6px;overflow:auto;padding:9px 0}.spell-tabs button{padding:.55rem .75rem;white-space:nowrap;font-size:.75rem}.spell-tabs button.active{border-color:#d0a84a;color:#f3d986}.spell-grid{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(4,minmax(170px,1fr));gap:8px;padding-bottom:18px;align-content:start}.spell-card{position:relative;min-height:104px;text-align:left;padding:12px;border-radius:13px;background:linear-gradient(145deg,#151b26,#0e1219);border:1px solid #30394a;overflow:hidden}.spell-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,var(--spell-glow,#654),transparent 54%);opacity:.4}.spell-card>*{position:relative}.spell-card h4{margin:0 0 5px;font-size:.9rem}.spell-card p{margin:0;color:#94a2b6;font-size:.68rem;line-height:1.25}.spell-meta{display:flex;justify-content:space-between;margin-top:8px;font-size:.68rem}.spell-cost{color:#6fc4ff}.spell-cd{color:#e8b85e}.spell-card.disabled{opacity:.45}.spell-card.selected{outline:2px solid #e4bb5d}.spell-icon{font-size:1.5rem;margin-bottom:4px}.inspect-panel{position:absolute;right:10px;top:70px;width:min(320px,90vw);background:#0c1119f5;border:1px solid #344054;border-radius:14px;padding:14px;z-index:30;box-shadow:0 16px 50px #000a}.inspect-panel h3{margin:0 0 6px}.inspect-panel .close-inspect{float:right}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:18px;z-index:100}.modal-card{position:relative;background:#10151f;border:1px solid #354055;border-radius:18px;padding:22px;max-width:680px;max-height:90vh;overflow:auto;box-shadow:0 30px 90px #000}.modal-close{position:absolute;right:10px;top:10px}.modal h2{font-family:Georgia,serif;color:var(--gold2)}.modal p,.modal li{color:#cbd2df;line-height:1.5}.modal table{width:100%;border-collapse:collapse}.modal td{border-bottom:1px solid #283143;padding:8px}
+.campaign-wrap{height:calc(100% - 64px);display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(#07090ed9,#07090ed9),url('assets/hero.webp') center/cover}.campaign-card{width:min(560px,94vw);background:#0d1119ee;border:1px solid #364154;border-radius:20px;padding:24px}.campaign-card h2{font-family:Georgia,serif;color:var(--gold2)}.campaign-progress{height:12px;background:#222a37;border-radius:99px;overflow:hidden;margin:18px 0}.campaign-progress span{display:block;height:100%;background:linear-gradient(90deg,#4e87d9,#b47bdf);width:0}.campaign-card button{width:100%;margin-top:8px}
+@media(max-width:900px){
+  .setup-grid{grid-template-columns:1fr}.battle-shell{grid-template-columns:1fr;padding:5px}.wizard-hud{display:none}.game-topbar{gap:5px}.alignment-mini{max-width:180px}.turn-title{min-width:0}.turn-title small{display:none}.command-bar{grid-template-columns:1fr auto}.unit-actions{grid-column:1/-1;order:2}.spellbook-open{min-width:0}.spell-grid{grid-template-columns:repeat(2,minmax(145px,1fr))}
+}
+@media(max-width:520px){
+  .menu-content{justify-content:flex-end;padding-bottom:28px}.brand h1{font-size:2.8rem}.brand p{font-size:.9rem}.menu-card .big{min-height:48px}.topbar{height:58px}.setup-wrap{padding:12px}.player-config{grid-template-columns:1fr 1fr}.player-config .pname{grid-column:1/-1}.game-topbar{height:50px}.game-topbar button{font-size:.72rem;padding:.5rem}.alignment-mini span{display:none}.battle-shell{padding:3px}.command-bar{min-height:62px}.cmd{font-size:.72rem;padding:.6rem}.end-turn,.spellbook-open{font-size:.72rem;padding:.7rem}.spell-drawer{height:76vh}.spell-grid{grid-template-columns:repeat(2,minmax(135px,1fr))}.spell-card{min-height:96px;padding:10px}
+}
+@media(orientation:landscape) and (max-height:600px){
+  .game-topbar{height:44px}.battle-shell{padding:3px}.command-bar{min-height:50px;padding:4px}.cmd,.end-turn,.spellbook-open{padding:.5rem .7rem}.spell-drawer{height:90vh}.spell-grid{grid-template-columns:repeat(4,minmax(150px,1fr))}
+}
+
+/* FINAL v2.0 refinements */
+.menu-card{grid-template-columns:1fr;filter:drop-shadow(0 18px 45px #0008)}
+.menu-card .big{background:linear-gradient(180deg,#171e29ee,#0d1119ee);border-color:#394458}
+.menu-card .big.primary{background:linear-gradient(180deg,#c08a28,#70490f);border-color:#f0c55d}
+.menu-row{grid-template-columns:1fr 1fr}
+.menu-row button{font-size:.78rem}
+.version{background:#080b12aa;border:1px solid #2b3444;border-radius:999px;padding:.45rem .7rem;width:max-content;max-width:100%}
+.panel{box-shadow:0 16px 45px #0005}
+.player-config{grid-template-columns:1fr 1fr 1fr;position:relative;overflow:hidden}
+.player-config::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,var(--pc,#4aa9ff) 0,transparent 34%);opacity:.06;pointer-events:none}
+.class-preview{grid-column:1/-1;display:grid;grid-template-columns:42px 1fr;gap:10px;background:#0d121a;border:1px solid #283243;border-radius:11px;padding:10px}
+.class-preview .class-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#202736;border:1px solid #3a4659;font-size:1.45rem}
+.class-preview b,.class-preview span,.class-preview small{display:block}.class-preview span{font-size:.72rem;color:#9facbf;margin:2px 0 5px}.class-preview small{font-size:.66rem;color:#cad2df;line-height:1.4}.class-preview strong{color:#e9c86f}.deck-edit{grid-column:1/-1}.dimmed{opacity:.45}
+.board-wrap{background:linear-gradient(#07090bbb,#07090bbb),url('assets/arena-bg.webp') center/cover no-repeat;box-shadow:inset 0 0 80px #000b,0 10px 35px #0008}
+.game-topbar{box-shadow:0 5px 22px #0008}.command-bar{box-shadow:0 -8px 30px #0009;z-index:12}.power-cmd{border-color:#7b5aa8;color:#e2c8ff;background:linear-gradient(180deg,#282038,#15121e)}.power-cmd:disabled{opacity:.45;filter:saturate(.4)}
+.wizard-identity{display:flex;align-items:center;gap:9px;margin-bottom:7px}.wizard-portrait{width:48px;height:48px;border-radius:50%;flex:0 0 48px;background:center/cover;border:2px solid var(--wiz-color);box-shadow:0 0 18px color-mix(in srgb,var(--wiz-color) 50%,transparent)}.law-portrait{background-image:url('assets/portrait-law.webp')}.chaos-portrait{background-image:url('assets/portrait-chaos.webp')}.power-line{margin-top:9px;padding:6px 7px;border-radius:8px;background:#191625;border:1px solid #3e3357;color:#dcc8ff;font-size:.62rem;line-height:1.25}
+.spell-head>div:first-child{min-width:0;flex:1}.spell-head-actions{display:flex;gap:6px;align-items:center}.spell-search{margin-top:7px;width:min(360px,100%);background:#171d28;border:1px solid #303b4d;border-radius:9px;color:#fff;padding:.55rem .7rem}.spell-card{box-shadow:inset 0 1px 0 #ffffff09,0 8px 18px #0003}.spell-card:hover{border-color:#58667e}.spell-icon{filter:drop-shadow(0 4px 8px #0008)}
+.profile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.profile-grid>div{background:#171d28;border:1px solid #303a4a;border-radius:12px;padding:12px;text-align:center}.profile-grid b{display:block;color:#f0cf75;font-size:1.45rem}.profile-grid span{display:block;color:#9eabba;font-size:.68rem;margin-top:3px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid #283143}.setting-row input{width:22px;height:22px}.setting-block{display:grid;gap:7px;margin-top:14px}.setting-block select,.deck-tools input,.deck-tools select{background:#191f2a;color:#fff;border:1px solid #354055;border-radius:9px;padding:.7rem}
+.deck-tools{display:grid;grid-template-columns:1fr 150px;gap:8px;position:sticky;top:-22px;z-index:3;background:#10151ff5;padding:8px 0}.deck-count{color:#e8c96f;font-size:.75rem;margin:6px 0}.deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:52vh;overflow:auto;padding-right:4px}.deck-spell{display:flex;align-items:flex-start;gap:8px;background:#171d28;border:1px solid #2d3748;border-radius:10px;padding:9px}.deck-spell input{margin-top:5px}.deck-spell span{min-width:0}.deck-spell i{font-style:normal;margin-right:5px}.deck-spell b{font-size:.78rem}.deck-spell small{display:block;color:#91a0b3;font-size:.64rem;line-height:1.3;margin-top:3px}.deck-actions{display:flex;flex-wrap:wrap;gap:7px;position:sticky;bottom:-22px;background:#10151ff5;padding:10px 0 2px}.deck-actions button{font-size:.72rem;padding:.65rem .75rem}
+.campaign-bonuses{background:#171d28;border:1px solid #303a4a;border-radius:10px;padding:10px;color:#cfd7e4;font-size:.75rem;line-height:1.6}.reward-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.reward-grid button{min-height:110px;text-align:left;background:linear-gradient(145deg,#1a2130,#11151e);border-color:#3a4559}.reward-grid b,.reward-grid span{display:block}.reward-grid b{color:#f0cf75}.reward-grid span{color:#a9b3c2;font-size:.7rem;margin-top:7px;line-height:1.35}.victory-meta{font-size:.78rem;color:#aeb9c8}
+.battle-banner button{min-width:180px}.toast{z-index:20;box-shadow:0 10px 35px #000a}
+
+@media(max-width:900px){
+  .game-topbar{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+  .command-bar{grid-template-columns:1fr auto auto}.unit-actions{scrollbar-width:none}.unit-actions::-webkit-scrollbar{display:none}
+  .profile-grid{grid-template-columns:repeat(2,1fr)}.deck-grid{grid-template-columns:1fr}.reward-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .menu-screen .hero-bg{background-position:center 18%}.menu-overlay{background:linear-gradient(0deg,#05070bf8 0%,#05070bd7 52%,#05070b72 100%)}
+  .menu-content{justify-content:flex-end;padding:16px 14px max(18px,env(safe-area-inset-bottom))}.brand h1{font-size:2.45rem}.brand p{margin:.45rem 0 .9rem}.brand-kicker{font-size:.62rem}.menu-card{gap:.45rem}.menu-card .big{min-height:44px;padding:.65rem .85rem}.menu-row{gap:.45rem}.menu-row button{padding:.62rem .55rem;font-size:.68rem}.version{font-size:.58rem;margin-top:.6rem}
+  .player-config{grid-template-columns:1fr 1fr}.player-config label:nth-of-type(3){grid-column:1/-1}.class-preview{grid-template-columns:36px 1fr}.class-preview .class-icon{width:36px;height:36px}.class-preview small{font-size:.61rem}
+  .game-topbar{height:48px}.turn-title b{max-width:125px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.game-actions button{padding:.45rem .55rem}.battle-shell{padding:2px}.board-wrap{border-radius:10px}
+  .command-bar{gap:5px;padding:5px max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom));grid-template-columns:1fr 1fr}.unit-actions{grid-column:1/-1}.spellbook-open,.end-turn{width:100%}.cmd{padding:.58rem .65rem}.power-cmd{min-width:96px}.spell-drawer{height:82vh}.spell-head{gap:6px}.spell-head-actions button{padding:.55rem}.spell-search{font-size:.75rem;padding:.48rem .6rem}.spell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.spell-card{min-width:0}.spell-card h4{font-size:.78rem}.spell-card p{font-size:.61rem}.spell-meta{font-size:.61rem}
+  .modal{padding:10px}.modal-card{padding:18px 14px;max-height:94vh}.deck-tools{grid-template-columns:1fr 110px;top:-18px}.deck-actions{bottom:-18px}.profile-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(orientation:landscape) and (max-height:600px){
+  .battle-shell{grid-template-columns:1fr;min-height:0}.board-wrap{border-radius:8px}.command-bar{grid-template-columns:1fr auto auto}.unit-actions{grid-column:auto;order:0}.spell-drawer{height:96vh}.spell-head>div:first-child{display:flex;align-items:center;gap:8px}.spell-search{margin-top:0;width:220px}
+}
+
+
+/* FINAL v2.3 — complete spell info + visible targeting board */
+.spell-detail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;background:linear-gradient(145deg,#171e2a,#0f141d);border:1px solid #354155;border-radius:13px;padding:11px 12px;margin-top:8px;box-shadow:inset 0 1px 0 #fff1;flex:0 0 auto}
+.spell-detail-empty{grid-column:1/-1;color:#93a0b4;font-size:.76rem;padding:4px 2px}
+.spell-detail-icon{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.8rem;background:radial-gradient(circle,var(--spell-glow,#655) 0,#131925 66%);border:1px solid #3c485b}
+.spell-detail-copy{min-width:0}.spell-detail-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spell-detail-title b{font-family:Georgia,serif;color:#f0d17c;font-size:1.05rem}.spell-detail-title span{font-size:.62rem;color:#bec8d7;border:1px solid #384356;border-radius:999px;padding:2px 7px}.spell-detail-copy>p{margin:4px 0 7px;color:#d2d8e2;font-size:.76rem;line-height:1.38}.spell-facts{display:flex;flex-wrap:wrap;gap:5px}.spell-facts span{font-size:.64rem;color:#aeb9c9;background:#0c1119;border:1px solid #2b3546;border-radius:7px;padding:4px 6px}.spell-facts b{color:#f2f5fa}.spell-facts .fact-wide{flex-basis:100%;line-height:1.35}.spell-use{align-self:stretch;min-width:142px;padding:.65rem .8rem}.spell-use:disabled{opacity:.48;filter:saturate(.35)}
+.summon-stats{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:7px}.summon-stats>b{color:#e8c86e;margin-right:3px}.summon-stats>span{font-size:.62rem;border:1px solid #3b4659;background:#111722;border-radius:6px;padding:3px 5px}.summon-stats>small{flex-basis:100%;color:#aeb7c5;font-size:.64rem;line-height:1.3}
+.spell-card.selected{outline:2px solid #e4bb5d;border-color:#e4bb5d}.spell-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.target-bar{position:absolute;z-index:18;left:50%;top:10px;transform:translateX(-50%);width:min(760px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-between;gap:10px;background:#090d14ee;border:1px solid #d0a84a;border-radius:12px;padding:8px 9px;box-shadow:0 10px 36px #000b;backdrop-filter:blur(10px);pointer-events:auto}.target-spell{display:flex;align-items:center;gap:9px;min-width:0}.target-spell i{font-style:normal;font-size:1.45rem}.target-spell>div{min-width:0}.target-spell b{display:block;color:#f2d47d;font-size:.78rem}.target-spell small{display:block;color:#d2d8e1;font-size:.66rem;line-height:1.3;white-space:normal}.target-bar button{flex:0 0 auto;padding:.52rem .65rem;font-size:.66rem;background:#2b1718;border-color:#6f3536;color:#ffd2cf}
+
+@media(max-width:700px){
+  .spell-detail{grid-template-columns:42px minmax(0,1fr);gap:8px;padding:8px}.spell-detail-icon{width:42px;height:42px;font-size:1.45rem}.spell-use{grid-column:1/-1;width:100%;min-width:0;min-height:40px}.spell-detail-copy>p{font-size:.68rem}.spell-facts span{font-size:.58rem}.summon-stats>small{font-size:.59rem}.spell-drawer{height:86vh}.target-bar{top:6px;width:calc(100% - 12px);padding:7px}.target-spell small{font-size:.61rem}.target-bar button{font-size:.6rem;padding:.48rem .55rem}
+}
+@media(orientation:landscape) and (max-height:600px){
+  .spell-detail{grid-template-columns:38px minmax(0,1fr) auto;padding:6px 8px}.spell-detail-icon{width:38px;height:38px;font-size:1.25rem}.spell-detail-copy>p{margin:2px 0 4px}.spell-facts .fact-wide,.summon-stats small{display:none}.spell-use{grid-column:auto;min-width:120px}.spell-tabs{padding:5px 0}.spell-drawer{height:94vh}.target-bar{top:4px}
+}
+
+
+/* FINAL v2.5 — safe menu title, visible spell odds, audio controls */
+.spell-card{padding-top:30px}
+.spell-chance-badge{position:absolute;right:8px;top:7px;z-index:2;min-width:48px;text-align:center;padding:4px 7px;border-radius:999px;border:1px solid #5d6d84;background:#0a0f17e8;color:#fff;font-size:.69rem;font-weight:950;box-shadow:0 3px 12px #0008}
+.spell-chance-badge.high{border-color:#4b9f6b;color:#91f0ad;background:#0d2015eb}.spell-chance-badge.medium{border-color:#b88a35;color:#f1cf76;background:#231b0deb}.spell-chance-badge.low{border-color:#a84b4b;color:#ff9e99;background:#250f10eb}
+.spell-success-panel{margin:8px 0;padding:9px 10px;border-radius:10px;border:1px solid #40506a;background:linear-gradient(135deg,#101a28,#0b1119);display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:center}
+.spell-success-panel>span{font-size:.58rem;letter-spacing:.1em;color:#a8b8cb;font-weight:900}.spell-success-panel>strong{grid-row:1/3;grid-column:2;font-size:1.75rem;line-height:1;text-align:right;color:#f3d57b}.spell-success-panel>small{font-size:.61rem;line-height:1.35;color:#c5ceda}
+.probability-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px;color:#8f9caf;font-size:.58rem}.probability-legend b{color:#f2d47b}
+.audio-status{font-size:.7rem;color:#9fafc2}
+@media(min-width:900px) and (min-height:760px){.menu-content{padding-top:max(54px,calc(env(safe-area-inset-top) + 26px))}}
+@media(max-height:720px){.menu-content{padding-top:max(24px,calc(env(safe-area-inset-top) + 14px));padding-bottom:22px}.brand h1{font-size:clamp(2.5rem,6.2vw,4.5rem)}.brand p{margin:.45rem 0 1rem}.menu-card .big{min-height:48px}.menu-card{gap:.48rem}}
+
+/* FINAL v2.4 — split spellbook: the board is NEVER covered by the spellbook */
+.game-screen.active{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.game-workspace{min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 0;overflow:hidden;transition:grid-template-columns .22s ease,grid-template-rows .22s ease;background:#05070b}
+.game-workspace>.battle-shell{height:100%;min-height:0;min-width:0}
+.game-workspace>.spell-drawer{position:relative!important;inset:auto!important;bottom:auto!important;left:auto!important;right:auto!important;width:auto!important;height:auto!important;max-height:none!important;min-width:0;min-height:0;transform:none!important;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;border-top:0;border-left:1px solid #374154;padding:10px;backdrop-filter:none;transition:opacity .16s ease}
+.game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(390px,34vw)}
+.game-workspace.spells-open>.spell-drawer{opacity:1;visibility:visible;pointer-events:auto}
+.game-workspace.spells-open>.battle-shell{grid-template-columns:190px minmax(0,1fr)}
+.game-workspace.spells-open .enemy-hud{display:none}
+.game-workspace .drawer-grip{display:none}
+.game-workspace .spell-head{flex:0 0 auto;gap:8px}
+.game-workspace .spell-head>div:first-child{min-width:0}
+.game-workspace .spell-search{width:100%}
+.game-workspace .spell-detail{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;max-height:45%;overflow:auto;padding:10px;flex:0 0 auto;scrollbar-width:thin}
+.game-workspace .spell-use{grid-column:1/-1;width:100%;min-height:44px;position:sticky;bottom:0;z-index:2}
+.game-workspace .spell-rules{display:grid;gap:3px;margin:7px 0;padding:7px 8px;border-radius:8px;background:#0b1018;border:1px solid #2f3949}
+.game-workspace .spell-rules b{font-size:.59rem;letter-spacing:.08em;color:#e9c96d}
+.game-workspace .spell-rules span{font-size:.67rem;line-height:1.42;color:#e0e5ed}
+.game-workspace .spell-facts .fact-wide,.game-workspace .summon-stats small{display:block!important}
+.game-workspace .spell-tabs{flex:0 0 auto;padding:7px 0}
+.game-workspace .spell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-bottom:12px}
+.game-workspace .spell-card{min-height:92px;padding:9px}
+.game-workspace .spell-card p{-webkit-line-clamp:2}
+.target-spell b em{font-style:normal;color:#79c8ff;font-size:.7rem;margin-left:5px}
+.target-actions{display:flex;gap:6px;flex:0 0 auto}
+.target-actions button:first-child{background:#172131;border-color:#3a526f;color:#cfe7ff}
+
+@media(max-width:1100px){
+  .game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(350px,40vw)}
+  .game-workspace.spells-open>.battle-shell{grid-template-columns:1fr}
+  .game-workspace.spells-open .wizard-hud{display:none}
+}
+
+@media(max-width:700px) and (orientation:portrait){
+  .game-screen.active{grid-template-rows:auto minmax(0,1fr) auto}
+  .game-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 0}
+  .game-workspace.spells-open{grid-template-columns:1fr;grid-template-rows:minmax(245px,46%) minmax(0,54%)}
+  .game-workspace>.battle-shell{grid-column:1;grid-row:1;height:100%;padding:2px}
+  .game-workspace>.spell-drawer{grid-column:1;grid-row:2;border-left:0;border-top:1px solid #374154;padding:7px 7px max(7px,env(safe-area-inset-bottom));}
+  .game-workspace.spells-open>.spell-drawer{height:100%!important}
+  .game-workspace .spell-head{align-items:flex-start}
+  .game-workspace .spell-head b{font-size:.78rem}
+  .game-workspace .spell-head small{font-size:.62rem}
+  .game-workspace .spell-search{margin-top:4px;font-size:.7rem;padding:.42rem .55rem}
+  .game-workspace .spell-head-actions button{padding:.45rem .5rem;font-size:.62rem}
+  .game-workspace .spell-detail{grid-template-columns:38px minmax(0,1fr);gap:7px;max-height:52%;padding:7px}
+  .game-workspace .spell-detail-icon{width:38px;height:38px;font-size:1.3rem}
+  .game-workspace .spell-detail-title b{font-size:.87rem}
+  .game-workspace .spell-detail-copy>p{font-size:.64rem;line-height:1.35}
+  .game-workspace .spell-rules{margin:5px 0;padding:6px}
+  .game-workspace .spell-rules span{font-size:.61rem;line-height:1.35}
+  .game-workspace .spell-facts span,.game-workspace .summon-stats>span{font-size:.56rem;padding:3px 4px}
+  .game-workspace .summon-stats>small{font-size:.58rem;line-height:1.3}
+  .game-workspace .spell-use{min-height:38px;padding:.55rem;font-size:.7rem}
+  .game-workspace .spell-tabs{padding:5px 0;gap:4px}.game-workspace .spell-tabs button{padding:.42rem .55rem;font-size:.64rem}
+  .game-workspace .spell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .game-workspace .spell-card{min-height:78px;padding:7px}.game-workspace .spell-card h4{font-size:.71rem}.game-workspace .spell-card p{font-size:.57rem}.game-workspace .spell-meta{font-size:.56rem}
+  .target-bar{top:4px;width:calc(100% - 8px);align-items:flex-start}.target-actions{flex-direction:column}.target-actions button{padding:.42rem .48rem}
+}
+
+@media(orientation:landscape) and (max-height:650px){
+  .game-workspace{grid-template-columns:minmax(0,1fr) 0;grid-template-rows:1fr}
+  .game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(360px,39vw);grid-template-rows:1fr}
+  .game-workspace>.battle-shell{grid-column:1;grid-row:1}
+  .game-workspace>.spell-drawer{grid-column:2;grid-row:1;height:100%!important}
+  .game-workspace .spell-detail{grid-template-columns:38px minmax(0,1fr);max-height:48%;padding:7px}
+  .game-workspace .spell-detail-icon{width:38px;height:38px;font-size:1.25rem}
+  .game-workspace .spell-detail-copy>p{font-size:.63rem}
+  .game-workspace .spell-rules span{font-size:.59rem}
+  .game-workspace .spell-facts .fact-wide,.game-workspace .summon-stats small{display:block!important}
+  .game-workspace .spell-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+/* FINAL v2.7 — Chaos-like spell economy, tactical summons and robust audio */
+.command-bar{grid-template-columns:1fr auto auto auto}
+.meditate-turn{background:linear-gradient(180deg,#243047,#141b29);border-color:#596b8c;color:#cfe1ff;white-space:nowrap}
+.meditate-turn:hover{border-color:#8da7d4;color:#fff}
+.grimoire-line{margin-top:7px;padding:5px 7px;border:1px solid #334059;border-radius:8px;color:#b8c8df;background:#0c111a;font-size:.65rem}
+.spell-detail-title span::after{content:" • 1 USO";color:#b7c1d1}
+@media(max-width:900px){.command-bar{grid-template-columns:1fr auto auto auto}}
+@media(max-width:680px){.command-bar{grid-template-columns:1fr 1fr}.unit-actions{grid-column:1/-1}.spellbook-open,.meditate-turn,.end-turn{width:100%;min-width:0;font-size:.68rem;padding:.65rem .45rem}.end-turn{grid-column:1/-1}}
+
+/* FINAL v2.7 — tactical summons, unique stats, improved creature art and robust audio unlock */
+.audio-start{border-color:#735e31;color:#f4d986;background:#18150e}.audio-start.active{border-color:#4f9b69;color:#99efb1;background:#0d1c13;box-shadow:0 0 14px #4ed37933}
+.specialty-summary{display:grid;gap:7px;padding:10px;border:1px solid #344158;border-radius:12px;background:#0c1119;margin:12px 0}.specialty-summary>b{font-size:.66rem;color:#e6c86c;letter-spacing:.08em}.specialty-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.specialty-spell{display:flex;gap:7px;align-items:center;padding:7px;border:1px solid #293649;border-radius:9px;background:#121925}.specialty-spell i{font-style:normal;font-size:1.2rem}.specialty-spell span{display:grid}.specialty-spell small{color:#91a0b6;font-size:.6rem}
+.summon-art{display:block;object-fit:cover}.spell-summon-art{width:100%;height:100%;border-radius:8px}.spell-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:9px}.spell-icon>span{font-size:1.5rem}.spell-detail-icon .spell-summon-art{width:100%;height:100%;border-radius:10px}.summon-stats.enhanced{display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;gap:10px!important;align-items:stretch!important;padding:9px!important;border:1px solid #3a465b!important;background:#0a1018!important;border-radius:12px}.summon-detail-art,.summon-art-fallback{width:92px;height:92px;border-radius:10px;object-fit:cover;border:1px solid #4a566c;background:#111824}.summon-art-fallback{display:grid;place-items:center;font-size:2.3rem}.summon-detail-data{display:grid;gap:6px;min-width:0}.summon-detail-data>b{display:flex;justify-content:space-between;gap:8px;color:#f1d27c}.summon-detail-data>b em{font-style:normal;font-size:.58rem;color:#b8c6d9}.summon-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(70px,1fr));gap:4px}.summon-stat-grid span{padding:4px 5px;background:#151d29;border:1px solid #2d394b;border-radius:7px;font-size:.57rem;color:#aebbd0}.summon-stat-grid strong{color:#fff}.summon-detail-data small{display:block!important;color:#c7d0dd;font-size:.62rem;line-height:1.35}
+.inspect-head{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center}.inspect-art,.inspect-art-fallback{width:90px;height:90px;border-radius:12px;object-fit:cover;border:1px solid #46536a;background:#111722}.inspect-art-fallback{display:grid;place-items:center;font-size:2.5rem}.undead-art{filter:grayscale(.9) sepia(.5) hue-rotate(70deg) saturate(1.6) brightness(.8)}.unit-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.unit-stat-grid>div{padding:7px 8px;background:#151c27;border:1px solid #2d3849;border-radius:8px;font-size:.65rem;color:#aeb9c9}.unit-stat-grid b{float:right;color:#fff}
+@media(max-width:700px){.summon-stats.enhanced{grid-template-columns:72px minmax(0,1fr)!important}.summon-detail-art,.summon-art-fallback{width:72px;height:72px}.summon-stat-grid{grid-template-columns:repeat(2,minmax(70px,1fr))}.specialty-list{grid-template-columns:1fr}.inspect-head{grid-template-columns:72px minmax(0,1fr)}.inspect-art,.inspect-art-fallback{width:72px;height:72px}}
+
+
+/* FINAL v2.8 — iPhone landscape edition */
+@media (max-width: 932px) and (orientation: landscape) {
+  .menu-content{
+    min-height:100dvh;
+    padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+    display:grid;
+    grid-template-columns:minmax(210px,34vw) minmax(0,1fr);
+    align-items:end;
+    gap:16px;
+  }
+  .brand{max-width:none}
+  .brand h1{font-size:clamp(2.1rem,6.6vw,3.6rem);line-height:.92}
+  .brand p{max-width:28ch;font-size:.88rem}
+  .menu-card{max-width:none;width:100%;padding:14px}
+  .menu-card .big{min-height:40px}
+  .menu-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .menu-row button,.audio-start{min-height:40px;font-size:.68rem;padding:.55rem .45rem}
+  .version{font-size:.55rem}
+
+  .game-topbar{
+    height:44px;
+    gap:8px;
+    padding:4px max(6px,env(safe-area-inset-right)) 4px max(6px,env(safe-area-inset-left));
+  }
+  .game-topbar>button,.game-actions button{padding:.38rem .55rem;font-size:.78rem}
+  .turn-title b{font-size:1rem;line-height:1}
+  .turn-title small{font-size:.68rem;line-height:1}
+  .alignment-mini{max-width:290px;font-size:.58rem;gap:4px}
+  .align-track{height:6px}
+  .align-track i{width:12px;height:12px}
+
+  .battle-shell{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:0;
+    padding:2px;
+    position:relative;
+  }
+  .board-wrap{height:100%;min-height:0;border-radius:12px}
+  .wizard-hud{
+    position:absolute;
+    z-index:5;
+    width:min(132px,22vw);
+    max-height:44%;
+    padding:8px;
+    background:#0b0f16e8;
+    border-color:#364256;
+    backdrop-filter:blur(10px);
+    overflow:auto;
+    box-shadow:0 8px 20px #0008;
+  }
+  #leftHud{left:6px;top:6px}
+  #rightHud{right:6px;top:6px}
+  .wizard-card h3{font-size:1rem}
+  .wizard-card .archetype{font-size:.62rem}
+  .stat-row{margin:7px 0}
+  .stat-label{font-size:.62rem}
+  .mini-stats{gap:4px;margin-top:7px}
+  .mini-stat{padding:5px;font-size:.58rem}
+  .status-chip{font-size:.55rem;padding:2px 5px}
+  .grimoire-line{font-size:.56rem;padding:4px 6px}
+
+  .game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(300px,34vw)}
+  .game-workspace.spells-open>.battle-shell{grid-template-columns:minmax(0,1fr)!important}
+  .game-workspace.spells-open .wizard-hud{display:block!important}
+
+  .command-bar{
+    min-height:58px;
+    padding:4px max(5px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));
+    gap:5px;
+    grid-template-columns:1fr auto auto auto;
+  }
+  .unit-actions{gap:4px}
+  .cmd,.spellbook-open,.meditate-turn,.end-turn{
+    padding:.52rem .62rem;
+    font-size:.64rem;
+    min-height:38px;
+  }
+  .spellbook-open{min-width:auto}
+  .meditate-turn,.end-turn{white-space:nowrap}
+}
+
+@media (max-width: 812px) and (orientation: landscape) {
+  .wizard-hud{width:min(118px,24vw);max-height:40%}
+  .turn-title small{display:none}
+  .alignment-mini span{display:none}
+  .alignment-mini{max-width:140px}
+  .command-bar{grid-template-columns:1fr 1fr}
+  .unit-actions{grid-column:1/-1}
+  .spellbook-open,.meditate-turn{width:100%}
+  .end-turn{grid-column:1/-1;width:100%}
+}
+
+
+/* FINAL v2.9 — immersive spell draw feedback */
+.grimoire-line small{display:block;margin-top:4px;padding-top:4px;border-top:1px solid #2b3545;color:#9fb6d3;font-size:.57rem}.grimoire-line small b{color:#f2d47e}
+.received-spell{display:grid;gap:12px}.received-kicker{font-size:.62rem;letter-spacing:.12em;color:#f1ca6f;font-weight:900}.received-main{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}.received-main h2{margin:0 0 5px;font-family:Georgia,serif;color:#f4d77d}.received-main p{margin:0;color:#c9d1de}.received-icon{width:72px;height:72px;border-radius:14px;border:1px solid #52617a;background:radial-gradient(circle at 45% 35%,#273750,#101620 75%);display:grid;place-items:center;overflow:hidden;font-size:2.4rem;box-shadow:0 0 24px #6da9ff22}.received-icon img{width:100%;height:100%;object-fit:cover}.received-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:9px}.received-facts span{padding:6px 7px;border:1px solid #2d394c;background:#101722;border-radius:8px;font-size:.6rem;color:#9fb0c7}.received-facts b{display:block;color:#fff;margin-top:2px}.received-spell .summon-stats.enhanced{margin-top:2px}
+@media(max-width:600px){.received-main{grid-template-columns:58px minmax(0,1fr)}.received-icon{width:58px;height:58px}.received-facts{grid-template-columns:1fr 1fr}}
+
+
+/* =========================================================
+   CHAOS LEGENDS v3.0 — VISUAL REMASTER
+   Isometric battlefield + premium HUD
+   ========================================================= */
+:root{--remaster-gold:#d8ae55;--remaster-gold2:#f6d987;--panel-glass:#080b10e8;--panel-line:#6e5730}
+body{background:#020304}
+.game-screen{background:#020304}
+.game-topbar{background:linear-gradient(180deg,#090b0fea,#05070bea);border-bottom:1px solid #6c552a;box-shadow:0 5px 22px #000b,inset 0 -1px #d6ad4b18}
+.game-brand{font-family:Georgia,serif;font-size:1.06rem;letter-spacing:.04em;color:#f2d27d;white-space:nowrap;text-shadow:0 2px 10px #000}.game-brand b{color:#fff0b3}.game-brand small{display:block;font-family:system-ui,sans-serif;font-size:.48rem;letter-spacing:.16em;color:#90784c;text-align:center}
+.alignment-mini{color:#c5b77e}.align-track{border:1px solid #6f5729;box-shadow:inset 0 0 8px #000,0 0 14px #d3a64018}
+.board-wrap{background:#020304;border:1px solid #68542f;border-radius:12px;box-shadow:inset 0 0 80px #000c,0 12px 44px #000c;isolation:isolate}
+.board-wrap canvas{position:relative;z-index:1}
+.arena-vignette{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#0008,transparent 10%,transparent 90%,#0008),linear-gradient(180deg,#0005,transparent 12%,transparent 84%,#0009);box-shadow:inset 0 0 70px #000a}
+.wizard-hud{background:linear-gradient(180deg,#0c1017ed,#07090dee);border:1px solid #57472d;box-shadow:0 12px 30px #000b,inset 0 0 28px #b58c2810}.wizard-card{border-left-color:var(--wiz-color,#d8ae55)}.wizard-card h3{color:#f5df9c}.mini-stat{background:#111722;border-color:#3c3528}.power-line{border-color:#6b4e83;background:#17101f}.grimoire-line{border-color:#514329;background:#100e0a;color:#d9cba4}.status-chip{border-color:#6f5832;background:#17130b}
+.command-bar{background:linear-gradient(180deg,#090c12f5,#040609fa);border-top:1px solid #6b542a;box-shadow:0 -8px 30px #000c}.cmd,.meditate-turn{background:linear-gradient(180deg,#151b25,#090d14);border-color:#4b493d}.cmd.active{background:linear-gradient(180deg,#3d3018,#181108);border-color:#d1a23d;color:#ffe397}.spellbook-open{background:linear-gradient(180deg,#a87418,#60410b)!important;border-color:#e4ba52!important;box-shadow:inset 0 1px #fff3,0 0 18px #dca5341c}.end-turn{background:linear-gradient(180deg,#6e2b25,#381410);border-color:#b85245}
+.spell-drawer{background:linear-gradient(180deg,#0b0f16f8,#05070bfb)!important;border-color:#735b31!important}.spell-detail,.spell-card{background:linear-gradient(180deg,#111722,#090d13)!important;border-color:#3c3a32!important}.spell-card:hover,.spell-card.selected{border-color:#c59a45!important;box-shadow:0 0 18px #d9ae4330}.spell-head b{font-family:Georgia,serif;color:#f0d58b}
+.terrain-badge{position:absolute;z-index:4;left:12px;top:12px;display:flex;flex-direction:column;gap:1px;padding:7px 10px;border:1px solid #7a6132;border-radius:8px;background:#080a0dcc;box-shadow:0 6px 18px #0008;pointer-events:none}.terrain-badge b{font-family:Georgia,serif;color:#f0d58b;font-size:.74rem}.terrain-badge span{color:#9aa6b6;font-size:.55rem;letter-spacing:.04em}
+.unit-ribbon{position:absolute;z-index:4;left:12px;bottom:10px;max-width:min(70%,720px);pointer-events:auto}.unit-ribbon>small{display:inline-block;padding:3px 8px;background:#080a0ddd;border:1px solid #5f4d2c;border-bottom:0;border-radius:7px 7px 0 0;color:#d6b65d;font-size:.52rem;font-weight:800;letter-spacing:.08em}.unit-ribbon>div{display:flex;gap:4px;padding:5px;background:#06080bdd;border:1px solid #5f4d2c;border-radius:0 8px 8px 8px;box-shadow:0 8px 24px #0009;backdrop-filter:blur(6px)}.unit-ribbon button{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:5px;min-width:104px;max-width:145px;padding:4px;background:#0f141d;border:1px solid #333d4d;border-radius:6px;text-align:left}.unit-ribbon button.sel{border-color:#f0c24f;box-shadow:0 0 12px #edbc4130}.unit-ribbon img{width:36px;height:36px;object-fit:cover;border-radius:5px}.unit-ribbon i{font-style:normal;font-size:1.4rem}.unit-ribbon span{display:grid;min-width:0}.unit-ribbon b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e9edf3;font-size:.57rem}.unit-ribbon em{font-style:normal;color:#9eabba;font-size:.49rem;white-space:nowrap}
+.selected-unit-card{position:absolute;z-index:4;right:12px;bottom:10px;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:8px;max-width:320px;padding:6px 9px;border:1px solid #735a30;border-radius:8px;background:#080a0de9;box-shadow:0 8px 24px #0009;pointer-events:none}.selected-unit-card img{width:46px;height:46px;object-fit:cover;border-radius:6px}.selected-unit-card>i{font-size:2rem}.selected-unit-card div{display:grid}.selected-unit-card b{font-family:Georgia,serif;color:#f1d487;font-size:.72rem}.selected-unit-card span{color:#bdc5d1;font-size:.55rem;line-height:1.45}
+.target-bar{z-index:6;background:#070a0ef2;border-color:#9a7431;box-shadow:0 8px 26px #000c}.inspect-panel{border-color:#71582e;background:#070a0ff5;box-shadow:0 12px 38px #000c}
+
+@media(max-width:1100px){.game-brand{font-size:.9rem}.game-brand small{display:none}.unit-ribbon{max-width:62%}.selected-unit-card{max-width:240px}}
+@media(max-width:932px) and (orientation:landscape){
+  .game-brand{display:none}
+  .wizard-hud{max-height:38%!important;width:min(118px,20vw)!important;opacity:.88;transition:opacity .18s,transform .18s}.wizard-hud:hover{opacity:1}
+  .terrain-badge{left:7px;top:7px;padding:5px 7px}.terrain-badge b{font-size:.62rem}.terrain-badge span{font-size:.48rem}
+  .unit-ribbon{left:7px;bottom:6px;max-width:68%;overflow:hidden}.unit-ribbon>div{overflow-x:auto;scrollbar-width:none}.unit-ribbon>div::-webkit-scrollbar{display:none}.unit-ribbon button{min-width:96px;grid-template-columns:30px minmax(0,1fr)}.unit-ribbon img{width:30px;height:30px}.unit-ribbon b{font-size:.52rem}.unit-ribbon em{font-size:.44rem}
+  .selected-unit-card{right:7px;bottom:6px;grid-template-columns:34px minmax(0,1fr);max-width:205px;padding:5px 7px}.selected-unit-card img{width:34px;height:34px}.selected-unit-card b{font-size:.60rem}.selected-unit-card span{font-size:.47rem}
+  .game-workspace.spells-open .unit-ribbon,.game-workspace.spells-open .selected-unit-card{display:none}
+}
+@media(max-width:760px) and (orientation:landscape){.unit-ribbon{display:none}.selected-unit-card{max-width:180px}.terrain-badge span{display:none}}
+
+
+/* CHAOS LEGENDS v3.1 — quality pass */
+#focusBtn.active{border-color:#e0b54f;color:#ffe59a;background:#30230e;box-shadow:0 0 12px #dfad3d33}
+.game-screen.board-focus .battle-shell{grid-template-columns:minmax(0,1fr)!important}
+.game-screen.board-focus .wizard-hud,.game-screen.board-focus .unit-ribbon,.game-screen.board-focus .selected-unit-card,.game-screen.board-focus .terrain-badge{display:none!important}
+.game-screen.board-focus .game-brand{display:none}
+.game-screen.board-focus .game-topbar{height:42px}
+.game-screen.board-focus .command-bar{min-height:52px}
+.game-screen.board-focus .cmd,.game-screen.board-focus .spellbook-open,.game-screen.board-focus .meditate-turn,.game-screen.board-focus .end-turn{min-height:36px;padding:.46rem .6rem}
+.game-screen.board-focus .board-wrap{border-color:#a27a34;box-shadow:inset 0 0 90px #000c,0 0 26px #b6872520}
+@media(max-width:932px) and (orientation:landscape){
+  .game-screen.board-focus .game-topbar{height:36px}
+  .game-screen.board-focus .command-bar{min-height:44px}
+  .game-screen.board-focus .turn-title small{display:none}
+  .game-screen.board-focus .cmd,.game-screen.board-focus .spellbook-open,.game-screen.board-focus .meditate-turn,.game-screen.board-focus .end-turn{min-height:32px;padding:.38rem .5rem;font-size:.59rem}
+}
+
+
+/* v3.1 — iPhone landscape spellbook pass */
+@media(max-width:932px) and (orientation:landscape){
+  .game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(270px,32vw)!important}
+  .game-workspace.spells-open .wizard-hud{display:none!important}
+  .game-workspace .spell-head{gap:5px;align-items:flex-start}
+  .game-workspace .spell-head b{font-size:.72rem;line-height:1}
+  .game-workspace .spell-head small{font-size:.52rem;line-height:1.2}
+  .game-workspace .spell-head-actions{gap:4px}
+  .game-workspace .spell-head-actions button{min-height:30px;padding:.36rem .44rem;font-size:.56rem}
+  .game-workspace .spell-search{margin-top:4px;padding:.36rem .48rem;font-size:.62rem}
+  .game-workspace .spell-detail:has(.spell-detail-empty){display:none!important}
+  .game-workspace .spell-tabs{display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:5px 0;gap:4px}
+  .game-workspace .spell-tabs::-webkit-scrollbar{display:none}
+  .game-workspace .spell-tabs button{flex:0 0 auto;padding:.38rem .48rem;font-size:.57rem}
+  .game-workspace .spell-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .game-workspace .spell-card{min-height:74px;padding:6px}
+  .game-workspace .spell-card h4{font-size:.64rem;margin:.22rem 0}
+  .game-workspace .spell-card p{font-size:.52rem;line-height:1.2}
+  .game-workspace .spell-meta{font-size:.50rem}
+  .game-workspace .spell-chance-badge{font-size:.55rem;padding:3px 5px}
+}
+
+
+/* FINAL v3.2 — cinematic arena rebuild + full spell text */
+.board-wrap{background:#040507!important;border-color:#765b2c!important;box-shadow:inset 0 0 120px #000d,0 0 0 1px #c49a4430,0 18px 46px #000b!important}
+.board-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#0000 0 70%,#0008 100%);box-shadow:inset 0 0 70px #000b}
+#gameCanvas{position:relative;z-index:2}
+.target-bar,.toast,.battle-banner,.arena-label,.summon-tray,.selected-unit-card{z-index:5!important}
+
+/* Spell cards must never hide their description. */
+.game-workspace .spell-grid{align-content:start}
+.game-workspace .spell-card{height:auto!important;min-height:112px!important;overflow:visible!important;display:flex;flex-direction:column;gap:6px;white-space:normal}
+.game-workspace .spell-card p{display:block!important;-webkit-line-clamp:unset!important;-webkit-box-orient:initial!important;overflow:visible!important;white-space:normal!important;line-height:1.35!important;margin:0!important;color:#b8c2d0!important}
+.spell-card-main{display:grid;grid-template-columns:48px minmax(0,1fr);gap:9px;align-items:start}
+.spell-card-copy{min-width:0}.spell-card-copy h4{margin:0 0 5px!important}.spell-card-rule{display:block;margin-top:7px;padding-top:7px;border-top:1px solid #3e3a31;color:#e2d6b6;font-size:.62rem;line-height:1.4;text-align:left}
+.game-workspace .spell-meta{margin-top:auto;gap:8px;flex-wrap:wrap;justify-content:flex-start}.game-workspace .spell-meta .spell-cd{margin-left:auto}
+
+/* Desktop/horizontal: one readable spell per row, just like a real spell list. */
+@media(min-width:933px){.game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(410px,31vw)!important}.game-workspace .spell-grid{grid-template-columns:1fr!important}.game-workspace .spell-card{min-height:104px!important}}
+@media(max-width:932px) and (orientation:landscape){
+  .game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(300px,37vw)!important}
+  .game-workspace .spell-grid{grid-template-columns:1fr!important}
+  .game-workspace .spell-card{min-height:92px!important;padding:8px!important}
+  .spell-card-main{grid-template-columns:38px minmax(0,1fr);gap:7px}.game-workspace .spell-card p{font-size:.58rem!important;line-height:1.32!important}.spell-card-rule{font-size:.55rem}.game-workspace .spell-card h4{font-size:.69rem!important}.game-workspace .spell-meta{font-size:.53rem!important}
+}
+@media(max-width:700px) and (orientation:portrait){.game-workspace .spell-grid{grid-template-columns:1fr!important}.game-workspace .spell-card{min-height:100px!important}}
+
+/* Arena label and cards gain more visual hierarchy. */
+.arena-label{background:linear-gradient(180deg,#12100be8,#080807e8)!important;border-color:#8d6b31!important;box-shadow:0 8px 22px #0009}.arena-label b{font-family:Georgia,serif;color:#f0d58b!important}
+.selected-unit-card,.summon-tray{background:linear-gradient(180deg,#0d1118ee,#07090dee)!important;border-color:#8a6a32!important;box-shadow:0 12px 28px #000b!important}
+
+
+/* v3.2 FINAL APPROVED VISUAL CSS */
+.game-topbar,.command-bar,.wizard-hud,.spell-drawer{background-color:#070a10f2}
+.board-wrap{background:#020306;border-color:#7b5b26;box-shadow:inset 0 0 100px #000d,0 0 0 1px #c99e3a22,0 12px 42px #000c}
+.wizard-hud{border-color:#6d5225;border-radius:12px;box-shadow:inset 0 0 28px #0009}
+.game-brand{font-family:Georgia,serif;color:#f1d580;text-shadow:0 1px 0 #000,0 0 18px #d9a83822}
+.command-bar{border-top-color:#8b682d;box-shadow:0 -10px 30px #000c}
+.cmd,.spellbook-open,.meditate-turn,.end-turn{font-weight:900;letter-spacing:.02em}
+.game-workspace .spell-card{min-height:112px;height:auto!important;overflow:visible!important;background:linear-gradient(145deg,#121925,#080c13);border-color:#39475b}
+.game-workspace .spell-card p{display:block!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;white-space:normal!important;max-height:none!important;line-height:1.38!important;color:#c5cfdd!important}
+.game-workspace .spell-card h4{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.game-workspace .spell-grid{align-content:start}
+.game-workspace .spell-detail{max-height:none}
+.game-workspace .spell-detail-copy>p,.game-workspace .spell-rules span{font-size:.72rem;line-height:1.48}
+.spell-tabs button{border-color:#46546a;background:#101621}.spell-tabs button.active{border-color:#d3a747;color:#ffe5a1;background:#281d0d}
+@media(min-width:1200px){.game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(440px,31vw)}.game-workspace .spell-grid{grid-template-columns:1fr 1fr}}
+@media(orientation:landscape) and (max-height:650px){.game-workspace .spell-card{min-height:88px}.game-workspace .spell-card p{font-size:.60rem!important;line-height:1.27!important}.game-workspace.spells-open{grid-template-columns:minmax(0,1fr) minmax(330px,38vw)}}

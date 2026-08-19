@@ -1,0 +1,27 @@
+CHAOS LEGENDS v3.1 — VISUAL REMASTER — QUALITY PASS
+
+CORREÇÕES FUNCIONAIS
+- Mind Control já não aceita feiticeiros como alvo.
+- Mana Gift só aceita outro feiticeiro aliado.
+- Resurrection exige tocar diretamente no cadáver aliado pretendido e ressuscita exatamente esse cadáver.
+- Dispel exige uma unidade alvo e respeita linha de visão.
+
+VISUAL
+- O panorama de arena usa apenas a parte de cenário do artwork-base; deixou de mostrar unidades/botões fantasma do fundo.
+- Cenário exterior reforçado com pilares, luzes e decoração por mapa.
+- Novo modo Tabuleiro Máximo (botão ⛶).
+
+ÁUDIO / IPHONE
+- Pedido de reprodução da faixa ambiente ocorre diretamente no gesto do utilizador para maior compatibilidade Safari/iOS.
+- Nova tentativa automática se a faixa ambiente estiver pausada.
+- Faixas convertidas para AAC/M4A para reduzir significativamente o tamanho da PWA.
+
+VALIDAÇÃO VISUAL IPHONE
+- Testado em runtime num viewport 844×390 com interação real do menu, configuração, batalha, livro de feitiços, sorteio +1 e modo Tabuleiro Máximo.
+- Livro de feitiços compactado em landscape; HUDs deixam de tapar o tabuleiro quando o grimório está aberto.
+- Adicionada textura real de pavimento extraída do artwork aprovado para enriquecer os tiles isométricos.
+
+CÂMARA / IPHONE
+- Landscape inicia com zoom 1,25× para aumentar a leitura das criaturas e do terreno.
+- Arrastar com o dedo desloca a câmara; um toque curto continua a selecionar/mover/atacar normalmente.
+- Botão ◎ centra novamente o mapa e repõe o zoom recomendado.

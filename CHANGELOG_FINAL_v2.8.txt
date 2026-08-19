@@ -1,0 +1,12 @@
+CHAOS LEGENDS — FINAL v2.8
+
+FOCO
+- Otimização do layout para iPhone em horizontal (landscape).
+
+MELHORIAS
+- Manifest PWA configurado com prioridade para landscape.
+- Ecrã de menu ajustado para horizontal.
+- Em batalha, o tabuleiro ocupa muito mais espaço no iPhone.
+- Painéis de feiticeiros tornam-se flutuantes no topo do tabuleiro, sem roubar largura fixa.
+- Barra de topo e barra de comandos foram compactadas para aumentar a área jogável.
+- Mantém compatibilidade com desktop e tablet.
